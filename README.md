@@ -28,6 +28,17 @@ python src/baseline1.py
 - `baseline0.py` scores the majority and random baselines on validation. Every system's validation scores are collected in `results/validation_scores.csv`.
 - `baseline1.py` trains Logistic Regression on 13 hand-made features (`src/features.py`): once with the 8 symmetric features only and once with all 13, which adds the 5 directional ones.
 
+### On Google Colab (GPU, for DeBERTa)
+
+Open [notebooks/00_colab_setup.ipynb](https://colab.research.google.com/github/PiumiShenali/268495P_ShenaliKMP_CapstonProject/blob/main/notebooks/00_colab_setup.ipynb) in Colab, choose *Runtime → Change runtime type → T4 GPU*, and run all cells. It does four things:
+
+- clones this repository;
+- downloads the data and the scorer;
+- rebuilds the processed files, checking that the split matches `data/splits/`;
+- checks the DeBERTa tokenizer.
+
+Trained models are saved to Google Drive, not to the repository.
+
 ## Folders
 
 | Folder | Contents |
