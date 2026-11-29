@@ -46,6 +46,8 @@ To train DeBERTa-v3-base, open [notebooks/03_train_deberta.ipynb](https://colab.
 3. Run `python src/record_deberta.py`, which adds the results to `results/validation_scores.csv`.
 4. Run `python src/joint_decoding.py` (no GPU needed). It makes the predictions for (A, B) and (B, A) consistent, using the saved probabilities, and adds "DeBERTa-v3-base (E3) + joint decoding" to the same table.
 
+The consistency loss (experiment E4) uses the same loop with `lambda_cons > 0`. It is trained with [notebooks/04_train_consistency.ipynb](https://colab.research.google.com/github/PiumiShenali/268495P_ShenaliKMP_CapstonProject/blob/main/notebooks/04_train_consistency.ipynb), which first runs the unit tests in `tests/test_consistency.py`. Steps 2 to 4 above then record E4 as well.
+
 ## Folders
 
 | Folder | Contents |

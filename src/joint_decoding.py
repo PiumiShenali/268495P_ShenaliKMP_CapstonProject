@@ -15,6 +15,10 @@ label is EQUIVALENCE, FORWARD or BACKWARD. A reversible pair decoded as
 NEGATIVE_OTHER in both directions agrees with itself, but still counts as
 inconsistent. So SoftCons is 1.0 except for those pairs, which are counted below.
 
+It is applied to every experiment whose 3 final runs exist: E3 (plain DeBERTa,
+step 6) and E4 (with the consistency loss, step 8), as the notes ask:
+{E3, E4} x {argmax, joint decoding}.
+
 Run from the project root (no GPU needed), after record_deberta.py:
     python src/joint_decoding.py
 """
@@ -26,7 +30,10 @@ import pandas as pd
 from common import LABEL2ID, LABELS, REVERSE_LABEL, ROOT, read_reference
 from scoring import METRICS, OFFICIAL, VAL_REFERENCE, record, score
 
-RUNS = ["e3_seed13", "e3_seed42", "e3_seed2027"]  # the 3 final DeBERTa models (step 6)
+EXPERIMENTS = {  # system name -> prefix of its final runs in results/deberta/
+    "DeBERTa-v3-base (E3)": "e3_seed",
+    "DeBERTa-v3-base + consistency loss (E4)": "e4_seed",
+}
 DEBERTA_DIR = ROOT / "results" / "deberta"
 OUT_DIR = ROOT / "results" / "joint_decoding"
 REVERSE = [LABEL2ID[REVERSE_LABEL[label]] for label in LABELS]  # [0, 2, 1, 3]
@@ -47,13 +54,19 @@ def show(scores):
     return " / ".join(f"{scores[m]:.3f}" for m in OFFICIAL)
 
 
-if __name__ == "__main__":
-    val = read_reference(VAL_REFERENCE).set_index("instance_id")
-    names = np.array(LABELS)
-    argmax_runs, joint_runs, comparison = [], [], []
-    print("scores are weighted_f1 / soft_cons / hard_cons on validation\n")
+def final_runs(prefix):
+    """Names of an experiment's final runs, in seed order."""
+    summaries = [json.loads(path.read_text(encoding="utf-8"))
+                 for path in DEBERTA_DIR.glob(f"{prefix}*/summary.json")]
+    return [s["config"]["run_name"] for s in sorted(summaries, key=lambda s: s["config"]["seed"])]
 
-    for run in RUNS:
+
+def evaluate(system, runs, val, comparison):
+    """Joint decoding for one experiment's runs; prints and records the results. Returns the table."""
+    names = np.array(LABELS)
+    argmax_runs, joint_runs = [], []
+    print(f"=== {system} ===")
+    for run in runs:
         probs = pd.read_csv(DEBERTA_DIR / run / "val_probabilities.csv", keep_default_na=False)
         p_ab = probs[[f"p_ab_{label}" for label in LABELS]].to_numpy()
         p_ba = probs[[f"p_ba_{label}" for label in LABELS]].to_numpy()
@@ -87,24 +100,40 @@ if __name__ == "__main__":
               f"wrong either way {int(changed.sum()) - fixed - broken})")
         print(f"   reversible pairs: {len(pairs)}; contradicting after joint decoding: {contradictions}; "
               f"decoded NEGATIVE_OTHER both ways (agree, but not counted by SoftCons): {both_negative}\n")
-        comparison.append({"run": run, "changed": int(changed.sum()), "fixed": fixed, "broken": broken,
+        comparison.append({"system": system, "run": run, "changed": int(changed.sum()),
+                           "fixed": fixed, "broken": broken,
                            "pairs_negative_both_ways": both_negative, "contradictions": contradictions,
                            **{f"argmax_{m}": argmax_scores[m] for m in METRICS},
                            **{f"joint_{m}": joint_scores[m] for m in METRICS}})
 
-    pd.DataFrame(comparison).to_csv(OUT_DIR / "comparison.csv", index=False, float_format="%.4f",
-                                    lineterminator="\n")
-    table = record("DeBERTa-v3-base (E3) + joint decoding", joint_runs,
-                   note="no retraining; same 3 models as E3 (seeds 13, 42, 2027)")
-
+    table = record(f"{system} + joint decoding", joint_runs,
+                   note=f"no retraining; same models as {system}: {', '.join(runs)}")
     before, after = pd.DataFrame(argmax_runs), pd.DataFrame(joint_runs)
     difference = after - before  # same model, so compare seed by seed
-    print("mean ± std over the 3 seeds:")
+    print(f"mean ± std over the {len(runs)} seeds:")
     print(f"{'':12s} {'argmax':>15s} {'joint decoding':>17s} {'change':>17s}")
     for m in OFFICIAL:
         print(f"{m:12s} {before[m].mean():.3f} ± {before[m].std():.3f}   {after[m].mean():.3f} ± "
               f"{after[m].std():.3f}   {difference[m].mean():+.3f} ± {difference[m].std():.3f}")
+    print()
+    return table
 
-    print("\nresults/validation_scores.csv (official scores; std is across seeds):")
+
+if __name__ == "__main__":
+    val = read_reference(VAL_REFERENCE).set_index("instance_id")
+    print("scores are weighted_f1 / soft_cons / hard_cons on validation\n")
+    comparison, table = [], None
+    for system, prefix in EXPERIMENTS.items():
+        runs = final_runs(prefix)
+        if not runs:
+            print(f"=== {system} === no final runs in {DEBERTA_DIR} yet, skipped\n")
+            continue
+        table = evaluate(system, runs, val, comparison)
+    if table is None:
+        raise SystemExit(f"No final DeBERTa runs found in {DEBERTA_DIR}.")
+    pd.DataFrame(comparison).to_csv(OUT_DIR / "comparison.csv", index=False, float_format="%.4f",
+                                    lineterminator="\n")
+
+    print("results/validation_scores.csv (official scores; std is across seeds):")
     columns = ["system", "runs"] + [col for m in OFFICIAL for col in (m, f"{m}_std")]
     print(table[columns].to_string(index=False, float_format=lambda x: f"{x:.3f}", na_rep="-"))
