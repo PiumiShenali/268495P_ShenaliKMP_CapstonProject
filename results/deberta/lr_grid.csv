@@ -1,0 +1,4 @@
+run,lr,seed,best_epoch,epochs_run,minutes,weighted_f1,soft_cons,hard_cons,macro_f1,accuracy,selection
+grid_lr1e-05_seed42,1e-05,42,4,6,2.9000,0.7902,0.8804,0.8043,0.7661,0.7936,0.7973
+grid_lr2e-05_seed42,2e-05,42,3,5,2.4000,0.8147,0.8859,0.8207,0.7917,0.8165,0.8177
+grid_lr3e-05_seed42,3e-05,42,3,5,2.4000,0.8035,0.9348,0.8533,0.7778,0.8073,0.8284

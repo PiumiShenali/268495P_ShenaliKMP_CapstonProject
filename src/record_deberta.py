@@ -32,13 +32,17 @@ if grid.empty or final.empty:
     raise SystemExit(f"No grid_* or e3_seed* runs found in {RUNS_DIR}. Unzip the Colab download there first.")
 shown = ["run", "lr", "seed", "best_epoch", "epochs_run", "minutes"] + OFFICIAL + ["selection"]
 
-grid = grid.sort_values("lr")
+lr = final.lr.iloc[0]
+assert (final.lr == lr).all(), "the final runs should all use the chosen learning rate"
+grid, final = grid.sort_values("lr"), final.sort_values("seed")
+# Learning rates as text ("3e-05"): the 4-decimal number format would turn them into 0.0000.
+for df in (grid, final):
+    df["lr"] = df.lr.map(lambda value: f"{value:g}")
+
 grid.to_csv(RUNS_DIR / "lr_grid.csv", index=False, float_format="%.4f", lineterminator="\n")
 print("learning-rate grid (seed 42), saved as results/deberta/lr_grid.csv:")
 print(grid[shown].to_string(index=False, float_format=lambda x: f"{x:.3f}"))
 
-lr = final.lr.iloc[0]
-assert (final.lr == lr).all(), "the final runs should all use the chosen learning rate"
 print(f"\nfinal runs (lr {lr:g}):")
 print(final[shown].to_string(index=False, float_format=lambda x: f"{x:.3f}"))
 table = record("DeBERTa-v3-base (E3)", final[METRICS].to_dict("records"),

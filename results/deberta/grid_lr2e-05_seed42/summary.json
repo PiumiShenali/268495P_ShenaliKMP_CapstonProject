@@ -1,0 +1,36 @@
+{
+  "config": {
+    "run_name": "grid_lr2e-05_seed42",
+    "lr": 2e-05,
+    "seed": 42,
+    "lambda_cons": 0.0,
+    "batch_size": 16,
+    "max_epochs": 10,
+    "patience": 2,
+    "warmup": 0.1,
+    "weight_decay": 0.01,
+    "max_length": 64,
+    "out_root": "/content/drive/MyDrive/dico-nli-capstone/results/deberta",
+    "model_root": ""
+  },
+  "best_epoch": 3,
+  "epochs_run": 5,
+  "train_minutes": 2.4,
+  "scores": {
+    "weighted_f1": 0.8146722574240619,
+    "soft_cons": 0.8858695652173914,
+    "hard_cons": 0.8206521739130435,
+    "macro_f1": 0.791727249196045,
+    "accuracy": 0.8165137614678899
+  },
+  "selection": 0.8176622156685527,
+  "device": "Tesla T4",
+  "versions": {
+    "torch": "2.14.1+cu130",
+    "transformers": "5.22.1"
+  },
+  "model": {
+    "name": "microsoft/deberta-v3-base",
+    "revision": "8ccc9b6f36199bec6961081d44eb72fb3f7353f3"
+  }
+}
