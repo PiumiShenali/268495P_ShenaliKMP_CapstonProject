@@ -17,9 +17,14 @@ py -3.14 -m venv .venv
 pip install -r requirements.txt
 python src/download_data.py
 python src/prepare_data.py
+python src/scoring.py
+python src/baseline0.py
 ```
 
-`download_data.py` downloads the English data into `data/raw/` and checks each file's SHA-256 checksum (see [data/README.md](data/README.md)). `prepare_data.py` audits the data, removes the one conflicting phrase pair, and makes the train/validation/test files in `data/processed/`.
+- `download_data.py` downloads the English data into `data/raw/` and the official scorer into `third_party/evaluation_functions/`, both from the pinned commit, and checks each file's SHA-256 checksum (see [data/README.md](data/README.md)).
+- `prepare_data.py` audits the data, removes the one conflicting phrase pair, and makes the train/validation/test files in `data/processed/` (see [docs/data_audit.md](docs/data_audit.md)).
+- `scoring.py` checks the scorer wrapper: the true validation labels must score 1.0.
+- `baseline0.py` scores the majority and random baselines on validation. Every system's validation scores are collected in `results/validation_scores.csv`.
 
 ## Folders
 
@@ -28,6 +33,7 @@ python src/prepare_data.py
 | `data/raw/` | Official data, downloaded by `src/download_data.py` (not committed) |
 | `data/processed/` | Training, validation and test files made by `src/prepare_data.py` (not committed) |
 | `data/splits/` | Which training row went to training or validation (IDs only, committed) |
+| `third_party/` | The official DiCo-NLI scorer, downloaded by `src/download_data.py`, used unchanged (not committed) |
 | `src/` | Python code |
 | `notebooks/` | EDA and analysis notebooks |
 | `configs/` | Experiment settings |

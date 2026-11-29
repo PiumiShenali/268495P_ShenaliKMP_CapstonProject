@@ -11,6 +11,9 @@ __pycache__/
 # Raw data: the download script fetches it, so it is not committed
 data/raw/
 
+# Official scorer: src/download_data.py fetches it at the pinned commit
+third_party/
+
 # Processed data: src/prepare_data.py remakes it from data/raw/ and the
 # committed split in data/splits/
 data/processed/*.csv
