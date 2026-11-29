@@ -1,0 +1,9 @@
+# Packages for training DeBERTa on Google Colab (notebooks/03_train_deberta.ipynb).
+# Colab already provides torch 2.14.1 (CUDA 13.0), pandas 2.2.3 and numpy 2.4.6:
+# these were the versions used, checked on 30 Nov 2026 (notebooks/00_colab_setup.ipynb).
+# Everything else the training needs is pinned here.
+transformers==5.22.1
+tokenizers==0.23.3
+sentencepiece==0.2.2
+protobuf==6.33.6
+scikit-learn==1.9.1

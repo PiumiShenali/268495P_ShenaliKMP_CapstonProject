@@ -4,4 +4,5 @@ pandas==3.1.1
 scikit-learn==1.9.1
 matplotlib==3.11.2
 jupyter==1.1.1
-# Added in later steps: torch, transformers, sentencepiece (DeBERTa, step 6), streamlit (demo, step 9)
+# DeBERTa is trained on Google Colab, with the packages in requirements-colab.txt.
+# Added in a later step: streamlit (demo, step 9)

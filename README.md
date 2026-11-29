@@ -39,6 +39,12 @@ Open [notebooks/00_colab_setup.ipynb](https://colab.research.google.com/github/P
 
 Trained models are saved to Google Drive, not to the repository.
 
+To train DeBERTa-v3-base, open [notebooks/03_train_deberta.ipynb](https://colab.research.google.com/github/PiumiShenali/268495P_ShenaliKMP_CapstonProject/blob/main/notebooks/03_train_deberta.ipynb) in Colab and run all cells. It uses the training loop in `src/train.py` and the packages pinned in `requirements-colab.txt`.
+
+1. Colab trains the models and downloads `deberta_results.zip` to the laptop.
+2. Unzip it into `results/deberta/`.
+3. Run `python src/record_deberta.py`, which adds the results to `results/validation_scores.csv`.
+
 ## Folders
 
 | Folder | Contents |
