@@ -19,12 +19,14 @@ python src/download_data.py
 python src/prepare_data.py
 python src/scoring.py
 python src/baseline0.py
+python src/baseline1.py
 ```
 
 - `download_data.py` downloads the English data into `data/raw/` and the official scorer into `third_party/evaluation_functions/`, both from the pinned commit, and checks each file's SHA-256 checksum (see [data/README.md](data/README.md)).
 - `prepare_data.py` audits the data, removes the one conflicting phrase pair, and makes the train/validation/test files in `data/processed/` (see [docs/data_audit.md](docs/data_audit.md)).
 - `scoring.py` checks the scorer wrapper: the true validation labels must score 1.0.
 - `baseline0.py` scores the majority and random baselines on validation. Every system's validation scores are collected in `results/validation_scores.csv`.
+- `baseline1.py` trains Logistic Regression on 13 hand-made features (`src/features.py`): once with the 8 symmetric features only and once with all 13, which adds the 5 directional ones.
 
 ## Folders
 
