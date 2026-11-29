@@ -1,0 +1,4 @@
+run,changed,fixed,broken,pairs_negative_both_ways,contradictions,argmax_weighted_f1,argmax_soft_cons,argmax_hard_cons,argmax_macro_f1,argmax_accuracy,joint_weighted_f1,joint_soft_cons,joint_hard_cons,joint_macro_f1,joint_accuracy
+e3_seed13,10,7,3,9,0,0.8322,0.9130,0.8370,0.8166,0.8326,0.8411,0.9511,0.8696,0.8258,0.8417
+e3_seed42,8,4,3,8,0,0.8035,0.9348,0.8533,0.7778,0.8073,0.8052,0.9565,0.8641,0.7805,0.8096
+e3_seed2027,14,5,5,9,0,0.8173,0.9185,0.8424,0.7980,0.8188,0.8164,0.9511,0.8641,0.7943,0.8188
