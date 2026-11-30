@@ -4,5 +4,7 @@ Baseline 0: random,5,0.2593,0.0273,0.2457,0.0416,0.0717,0.0235,0.2468,0.0270,0.2
 Check: always EQUIVALENCE,1,0.1118,,1.0000,,0.3152,,0.1051,,0.2661,,consistent by construction but mostly wrong; not a baseline
 Baseline 1: symmetric features,1,0.4011,,0.3152,,0.1793,,0.4132,,0.4450,,"Logistic Regression, 8 features, C=0.01"
 Baseline 1: all features,1,0.5832,,0.7772,,0.5598,,0.5681,,0.5826,,"Logistic Regression, 13 features, C=1"
-DeBERTa-v3-base (E3),3,0.8177,0.0144,0.9221,0.0113,0.8442,0.0083,0.7974,0.0194,0.8196,0.0126,"lr=3e-05; seeds [13, 42, 2027]; best epochs [6, 3, 4]"
-DeBERTa-v3-base (E3) + joint decoding,3,0.8209,0.0184,0.9529,0.0031,0.8659,0.0031,0.8002,0.0232,0.8234,0.0165,"no retraining; same 3 models as E3 (seeds 13, 42, 2027)"
+DeBERTa-v3-base (E3),3,0.8177,0.0144,0.9221,0.0113,0.8442,0.0083,0.7974,0.0194,0.8196,0.0126,"lr=3e-05; lambda=0; seeds [13, 42, 2027]; best epochs [6, 3, 4]"
+DeBERTa-v3-base (E3) + joint decoding,3,0.8209,0.0184,0.9529,0.0031,0.8659,0.0031,0.8002,0.0232,0.8234,0.0165,"no retraining; same models as DeBERTa-v3-base (E3): e3_seed13, e3_seed42, e3_seed2027"
+DeBERTa-v3-base + consistency loss (E4),3,0.8277,0.0078,0.9130,0.0144,0.8551,0.0220,0.8041,0.0109,0.8295,0.0095,"lr=3e-05; lambda=0.5; seeds [13, 42, 2027]; best epochs [9, 3, 3]"
+DeBERTa-v3-base + consistency loss (E4) + joint decoding,3,0.8244,0.0064,0.9348,0.0144,0.8659,0.0268,0.8008,0.0081,0.8257,0.0092,"no retraining; same models as DeBERTa-v3-base + consistency loss (E4): e4_seed13, e4_seed42, e4_seed2027"
