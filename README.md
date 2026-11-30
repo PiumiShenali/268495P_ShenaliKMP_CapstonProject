@@ -7,6 +7,12 @@ Capstone Project, based on SemEval-2027 Task 2 (DiCo-NLI), English track only.
 
 Data: the official DiCo-NLI English Track 1 files, pinned to the organisers' commit `2c3e909` (12 Nov 2026) of [ilopezgazpio/SemEval-2027-Task-2-DiCo-NLI](https://github.com/ilopezgazpio/SemEval-2027-Task-2-DiCo-NLI). See [data/README.md](data/README.md).
 
+## Pipeline
+
+![The DiCo-NLI pipeline: two paths, one scorer](docs/architecture.png)
+
+Both paths read the same split files and end at the same official scorer, so every comparison is fair. `python src/architecture_diagram.py` draws this figure, as `docs/architecture.png` and as a PDF copy for the report.
+
 ## Setup
 
 Python 3.14 on Windows (PowerShell), from the project folder:
