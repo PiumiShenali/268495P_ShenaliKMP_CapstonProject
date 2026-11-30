@@ -48,6 +48,23 @@ To train DeBERTa-v3-base, open [notebooks/03_train_deberta.ipynb](https://colab.
 
 The consistency loss (experiment E4) uses the same loop with `lambda_cons > 0`. It is trained with [notebooks/04_train_consistency.ipynb](https://colab.research.google.com/github/PiumiShenali/268495P_ShenaliKMP_CapstonProject/blob/main/notebooks/04_train_consistency.ipynb), which first runs the unit tests in `tests/test_consistency.py`. Steps 2 to 4 above then record E4 as well.
 
+### Demo
+
+A Streamlit app (`app/app.py`) runs one trained model on the laptop's CPU. For two phrases it predicts both directions, shows whether they contradict each other, and gives the consistent answer chosen by joint decoding.
+
+1. Install the demo packages:
+
+   ```powershell
+   pip install -r requirements-demo.txt
+   ```
+
+2. From Google Drive, download the folder `MyDrive/dico-nli-capstone/models/e3_seed13`. Seed 13 is the E3 model with the best validation selection score. Unzip it so that `models/e3_seed13/config.json` exists. `models/` is not committed.
+3. Start the app:
+
+   ```powershell
+   streamlit run app/app.py
+   ```
+
 ## Folders
 
 | Folder | Contents |

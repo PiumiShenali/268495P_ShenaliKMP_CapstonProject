@@ -5,4 +5,4 @@ scikit-learn==1.9.1
 matplotlib==3.11.2
 jupyter==1.1.1
 # DeBERTa is trained on Google Colab, with the packages in requirements-colab.txt.
-# Added in a later step: streamlit (demo, step 9)
+# The demo (app/app.py) needs requirements-demo.txt as well.
