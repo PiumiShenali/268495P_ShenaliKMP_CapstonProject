@@ -3,7 +3,9 @@
 One function, train(config), serves two experiments:
   - config.lambda_cons = 0:  plain cross-entropy, experiment E3 (this step)
   - config.lambda_cons > 0:  adds the consistency term, experiment E4 (step 8)
-so the consistency term is the only difference between them.
+so the consistency term is the only difference between them. The optional O3 uses
+it a third way: E3's settings, but starting from a DeBERTa-v3-base that was already
+fine-tuned for NLI (config.model_name = NLI_MODEL_NAME; notebooks/05_train_nli_start.ipynb).
 
 The model reads a phrase pair as "[CLS] A [SEP] B [SEP]" and predicts one of the
 4 labels. A pair and its reverse always go into the same batch, so step 8 can
@@ -34,6 +36,10 @@ from scoring import VAL_REFERENCE, score
 
 MODEL_NAME = "microsoft/deberta-v3-base"
 MODEL_REVISION = "8ccc9b6f36199bec6961081d44eb72fb3f7353f3"  # pinned, like the data commit
+# Optional O3: the same DeBERTa-v3-base, already fine-tuned on MNLI, FEVER-NLI and ANLI
+# (labels entailment / neutral / contradiction). None of these contains DiCo-NLI data.
+NLI_MODEL_NAME = "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli"
+NLI_MODEL_REVISION = "6f5cf0a2b59cabb106aca4c287eed12e357e90eb"  # pinned
 # For a (B, A) probability vector q, q[SWAP] reads it as labels for (A, B):
 # FORWARD and BACKWARD trade places, EQUIVALENCE and NEGATIVE_OTHER stay.
 SWAP = [LABEL2ID[REVERSE_LABEL[label]] for label in LABELS]  # [0, 2, 1, 3]
@@ -55,6 +61,8 @@ class Config:
     max_length: int = 64       # the longest pair needs 26 tokens (Colab setup, cell 6)
     out_root: str = str(ROOT / "results" / "deberta")
     model_root: str = ""       # folder to save the best model in; "" = do not save it
+    model_name: str = MODEL_NAME          # the checkpoint to start from (O3: NLI_MODEL_NAME)
+    model_revision: str = MODEL_REVISION  # its pinned commit (O3: NLI_MODEL_REVISION)
 
 
 def set_seed(seed):
@@ -160,10 +168,15 @@ def train(config):
     labels = torch.tensor(train_df.label.map(LABEL2ID).to_numpy())
     units = make_units(train_df)
 
-    tokenizer = AutoTokenizer.from_pretrained(MODEL_NAME, revision=MODEL_REVISION)
+    tokenizer = AutoTokenizer.from_pretrained(config.model_name, revision=config.model_revision)
+    # The NLI checkpoint already has a 3-label classifier, which cannot hold our 4 labels:
+    # ignore_mismatched_sizes gives it a new, randomly initialised 4-label classifier and
+    # keeps everything else. microsoft/deberta-v3-base has no classifier, so for E3 and E4
+    # the call is exactly as before.
     model = AutoModelForSequenceClassification.from_pretrained(
-        MODEL_NAME, revision=MODEL_REVISION, num_labels=len(LABELS),
-        id2label=dict(enumerate(LABELS)), label2id=LABEL2ID, dtype=torch.float32).to(device)
+        config.model_name, revision=config.model_revision, num_labels=len(LABELS),
+        id2label=dict(enumerate(LABELS)), label2id=LABEL2ID, dtype=torch.float32,
+        ignore_mismatched_sizes=config.model_name != MODEL_NAME).to(device)
 
     # Weight decay for the weights, not for biases and LayerNorm (the usual practice).
     no_decay = ("bias", "LayerNorm.weight")
@@ -181,7 +194,8 @@ def train(config):
         optimizer, warmup_then_decay(int(config.warmup * total_steps), total_steps))
 
     n_pairs = sum(len(unit) == 2 for unit in units)
-    print(f"== {config.run_name}: lr {config.lr:g}, seed {config.seed}, lambda {config.lambda_cons:g} | "
+    print(f"== {config.run_name}: start {config.model_name} | "
+          f"lr {config.lr:g}, seed {config.seed}, lambda {config.lambda_cons:g} | "
           f"{sum(p.numel() for p in model.parameters()) / 1e6:.0f}M parameters on {device} | "
           f"{len(train_df):,} rows = {n_pairs:,} pairs + {len(units) - n_pairs:,} single rows")
 
@@ -259,7 +273,7 @@ def train(config):
                "selection": (final["weighted_f1"] + final["hard_cons"]) / 2,
                "device": torch.cuda.get_device_name(0) if device.type == "cuda" else "cpu",
                "versions": {"torch": torch.__version__, "transformers": transformers.__version__},
-               "model": {"name": MODEL_NAME, "revision": MODEL_REVISION}}
+               "model": {"name": config.model_name, "revision": config.model_revision}}
     if config.model_root:
         model_dir = Path(config.model_root) / config.run_name
         model.save_pretrained(model_dir)

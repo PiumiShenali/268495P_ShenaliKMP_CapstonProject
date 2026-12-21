@@ -17,7 +17,8 @@ inconsistent. So SoftCons is 1.0 except for those pairs, which are counted below
 
 It is applied to every experiment whose 3 final runs exist: E3 (plain DeBERTa,
 step 6) and E4 (with the consistency loss, step 8), as the notes ask:
-{E3, E4} x {argmax, joint decoding}.
+{E3, E4} x {argmax, joint decoding}; and the optional O3 (DeBERTa started from an
+NLI checkpoint, notebooks/05_train_nli_start.ipynb) once its runs exist.
 
 Run from the project root (no GPU needed), after record_deberta.py:
     python src/joint_decoding.py
@@ -33,6 +34,7 @@ from scoring import METRICS, OFFICIAL, VAL_REFERENCE, record, score
 EXPERIMENTS = {  # system name -> prefix of its final runs in results/deberta/
     "DeBERTa-v3-base (E3)": "e3_seed",
     "DeBERTa-v3-base + consistency loss (E4)": "e4_seed",
+    "NLI-pretrained DeBERTa-v3-base (O3)": "o3_seed",  # optional extra; skipped until its runs exist
 }
 DEBERTA_DIR = ROOT / "results" / "deberta"
 OUT_DIR = ROOT / "results" / "joint_decoding"
