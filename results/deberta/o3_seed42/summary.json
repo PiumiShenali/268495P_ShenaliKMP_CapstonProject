@@ -1,0 +1,39 @@
+{
+  "config": {
+    "run_name": "o3_seed42",
+    "lr": 3e-05,
+    "seed": 42,
+    "lambda_cons": 0.0,
+    "batch_size": 16,
+    "max_epochs": 10,
+    "patience": 2,
+    "warmup": 0.1,
+    "weight_decay": 0.01,
+    "max_length": 64,
+    "out_root": "/content/drive/MyDrive/dico-nli-capstone/results/deberta",
+    "model_root": "/content/drive/MyDrive/dico-nli-capstone/models",
+    "model_name": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+    "model_revision": "6f5cf0a2b59cabb106aca4c287eed12e357e90eb"
+  },
+  "best_epoch": 10,
+  "epochs_run": 10,
+  "train_minutes": 4.8,
+  "scores": {
+    "weighted_f1": 0.8387328514065018,
+    "soft_cons": 0.9293478260869565,
+    "hard_cons": 0.8586956521739131,
+    "macro_f1": 0.8201342473836679,
+    "accuracy": 0.8394495412844036
+  },
+  "selection": 0.8487142517902074,
+  "device": "Tesla T4",
+  "versions": {
+    "torch": "2.14.1+cu130",
+    "transformers": "5.22.1"
+  },
+  "model": {
+    "name": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+    "revision": "6f5cf0a2b59cabb106aca4c287eed12e357e90eb"
+  },
+  "model_dir": "/content/drive/MyDrive/dico-nli-capstone/models/o3_seed42"
+}
