@@ -6,6 +6,8 @@ One function, train(config), serves two experiments:
 so the consistency term is the only difference between them. The optional O3 uses
 it a third way: E3's settings, but starting from a DeBERTa-v3-base that was already
 fine-tuned for NLI (config.model_name = NLI_MODEL_NAME; notebooks/05_train_nli_start.ipynb).
+For the learning curve, config.train_fraction < 1 trains on a stratified part of the
+training rows (notebooks/06_learning_curve.ipynb); the default 1.0 changes nothing.
 
 The model reads a phrase pair as "[CLS] A [SEP] B [SEP]" and predicts one of the
 4 labels. A pair and its reverse always go into the same batch, so step 8 can
@@ -63,6 +65,7 @@ class Config:
     model_root: str = ""       # folder to save the best model in; "" = do not save it
     model_name: str = MODEL_NAME          # the checkpoint to start from (O3: NLI_MODEL_NAME)
     model_revision: str = MODEL_REVISION  # its pinned commit (O3: NLI_MODEL_REVISION)
+    train_fraction: float = 1.0  # share of train_part to train on; < 1 only for the learning curve
 
 
 def set_seed(seed):
@@ -84,6 +87,32 @@ def make_units(df):
         used.update(unit)
         units.append(unit)
     return units
+
+
+# For the learning curve: the kind of unit a row starts, so each kind keeps its share.
+UNIT_KIND = {"EQUIVALENCE": "EQUIVALENCE pair", "FORWARD_ENTAILMENT": "FORWARD/BACKWARD pair",
+             "BACKWARD_ENTAILMENT": "FORWARD/BACKWARD pair", "NEGATIVE_OTHER": "NEGATIVE_OTHER row"}
+
+
+def subsample(df, fraction, seed):
+    """A part of the training rows, for the learning curve (notebooks/06_learning_curve.ipynb).
+
+    Whole units are sampled (a reversible pair, or a NEGATIVE_OTHER row on its own), so
+    a pair and its reverse stay together. Each kind of unit keeps the same share
+    (stratified): EQUIVALENCE pairs, FORWARD/BACKWARD pairs and NEGATIVE_OTHER rows.
+    The units of each kind are shuffled once with the seed and the first `fraction` of
+    them are kept, so for one seed the 25% part lies inside the 50% part, and E3 and O3
+    with the same seed train on the same rows. Rows keep their original order.
+    """
+    assert 0 < fraction < 1, "subsample is only for a part of the data"
+    rng = random.Random(seed)  # its own generator: the global seeds are not touched
+    units = make_units(df)
+    keep = []
+    for kind in dict.fromkeys(UNIT_KIND.values()):  # the three kinds, always in the same order
+        group = [unit for unit in units if UNIT_KIND[df.label.iloc[unit[0]]] == kind]
+        rng.shuffle(group)
+        keep += [i for unit in group[:round(fraction * len(group))] for i in unit]
+    return df.iloc[sorted(keep)].reset_index(drop=True)
 
 
 def make_batches(units, batch_size, rng):
@@ -163,6 +192,8 @@ def train(config):
     set_seed(config.seed)  # before the model is created: the new classifier head is random
 
     train_df = read_reference(PROCESSED_DIR / "train_part.csv")
+    if config.train_fraction < 1:  # learning curve only; at 1.0 the data is exactly as before
+        train_df = subsample(train_df, config.train_fraction, config.seed)
     val_df = read_reference(VAL_REFERENCE)
     text1, text2 = list(train_df.text1), list(train_df.text2)
     labels = torch.tensor(train_df.label.map(LABEL2ID).to_numpy())
@@ -268,7 +299,9 @@ def train(config):
     pd.DataFrame(history).to_csv(out_dir / "history.csv", index=False, float_format="%.4f",
                                  lineterminator="\n")
 
-    summary = {"config": asdict(config), "best_epoch": best["epoch"], "epochs_run": len(history),
+    summary = {"config": asdict(config), "train_rows": len(train_df),
+               "train_labels": {label: int((train_df.label == label).sum()) for label in LABELS},
+               "best_epoch": best["epoch"], "epochs_run": len(history),
                "train_minutes": round(train_seconds / 60, 1), "scores": final,
                "selection": (final["weighted_f1"] + final["hard_cons"]) / 2,
                "device": torch.cuda.get_device_name(0) if device.type == "cuda" else "cpu",
