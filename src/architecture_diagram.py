@@ -1,11 +1,12 @@
-"""Step 10: the system architecture diagram for Milestone 2.
+"""The system architecture diagram (Milestone 2, step 10; updated for the final report).
 
 The pipeline as built has two paths: hand-made features with Logistic Regression,
 and DeBERTa-v3-base. Both read the same split files and end at the same official
 scorer, so every comparison is fair. The drawing follows the figure "DiCo-NLI
 pipeline: two paths, one scorer" in the project notes. It adds what was actually
 built: the script behind each box, the two reading orders, and how validation and
-test are used.
+test are used. The Milestone 3 additions are the NLI start (O3), the 3-seed ensembles
+and the one-time test run under the frozen protocol (docs/test_protocol.md).
 
 Writes docs/architecture.png (README, slides) and docs/architecture.pdf (report).
 Run from the project folder:
@@ -62,21 +63,24 @@ ROWS = [
                       "src/baseline0.py · src/baseline1.py"),
      "deberta": box(RIGHT_X, SIDE_W, "DeBERTa-v3-base",
                     ["E3: 4-class head, cross-entropy, lr 3e-5, 3 seeds",
-                     "E4: + λ × symmetric KL between orders, λ = 0.5"],
+                     "E4: + λ × symmetric KL between orders, λ = 0.5",
+                     "O3: E3's recipe from an NLI-trained checkpoint"],
                     "src/train.py, on Google Colab (T4 GPU)")},
     {"inference": box(RIGHT_X, SIDE_W, "Inference",
                       ["p(A, B) and p(B, A) from the same model",
+                       "one seed, or the 3-seed mean of the probabilities",
                        "argmax per order, or joint decoding (E5)"],
-                      "src/train.py · src/joint_decoding.py")},
+                      "src/joint_decoding.py · src/ensemble.py")},
     {"scorer": box(CENTRE_X, SCORER_W, "Official scorer (organisers' code, unchanged)",
                    ["weighted F1 · SoftCons · HardCons",
                     "validation: chooses C, lr, λ and the epoch by mean(weighted F1, HardCons)",
-                    "test (660): scored once, in week 10 (E6)"],
-                   "third_party/evaluation_functions · src/scoring.py", highlight=True)},
+                    "test (660): scored once, under a protocol frozen beforehand (E6)"],
+                   "third_party/evaluation_functions · src/scoring.py · src/score_test.py",
+                   highlight=True)},
     {"outputs": box(CENTRE_X, CENTRE_W, "Outputs",
-                    ["results/validation_scores.csv · error analysis (E6)",
+                    ["results/ (validation and test) · error analysis (E6)",
                      "Streamlit demo: both orders and joint decoding"],
-                    "app/app.py")},
+                    "src/test_analysis.py · app/app.py")},
 ]
 BOXES = {name: b for row in ROWS for name, b in row.items()}
 
