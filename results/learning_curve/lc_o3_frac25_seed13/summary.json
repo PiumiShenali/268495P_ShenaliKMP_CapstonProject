@@ -1,0 +1,46 @@
+{
+  "config": {
+    "run_name": "lc_o3_frac25_seed13",
+    "lr": 3e-05,
+    "seed": 13,
+    "lambda_cons": 0.0,
+    "batch_size": 16,
+    "max_epochs": 40,
+    "patience": 8,
+    "warmup": 0.1,
+    "weight_decay": 0.01,
+    "max_length": 64,
+    "out_root": "/content/drive/MyDrive/dico-nli-capstone/results/learning_curve",
+    "model_root": "",
+    "model_name": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+    "model_revision": "6f5cf0a2b59cabb106aca4c287eed12e357e90eb",
+    "train_fraction": 0.25
+  },
+  "train_rows": 650,
+  "train_labels": {
+    "EQUIVALENCE": 172,
+    "FORWARD_ENTAILMENT": 188,
+    "BACKWARD_ENTAILMENT": 188,
+    "NEGATIVE_OTHER": 102
+  },
+  "best_epoch": 10,
+  "epochs_run": 18,
+  "train_minutes": 2.5,
+  "scores": {
+    "weighted_f1": 0.7719834973030077,
+    "soft_cons": 0.842391304347826,
+    "hard_cons": 0.7663043478260869,
+    "macro_f1": 0.7489876121489907,
+    "accuracy": 0.7729357798165137
+  },
+  "selection": 0.7691439225645473,
+  "device": "Tesla T4",
+  "versions": {
+    "torch": "2.14.1+cu130",
+    "transformers": "5.22.1"
+  },
+  "model": {
+    "name": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+    "revision": "6f5cf0a2b59cabb106aca4c287eed12e357e90eb"
+  }
+}

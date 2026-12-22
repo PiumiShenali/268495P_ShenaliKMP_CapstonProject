@@ -13,6 +13,10 @@ Data: the official DiCo-NLI English Track 1 files, pinned to the organisers' com
 
 Both paths read the same split files and end at the same official scorer, so every comparison is fair. `python src/architecture_diagram.py` draws this figure, as `docs/architecture.png` and as a PDF copy for the report.
 
+## Results
+
+The validation results so far, with tables, figures and preliminary answers to the three research questions, are in [results/README.md](results/README.md). The test set is used once, in week 10.
+
 ## Setup
 
 Python 3.14 on Windows (PowerShell), from the project folder:
@@ -51,6 +55,7 @@ To train DeBERTa-v3-base, open [notebooks/03_train_deberta.ipynb](https://colab.
 2. Unzip it into `results/deberta/`.
 3. Run `python src/record_deberta.py`, which adds the results to `results/validation_scores.csv`.
 4. Run `python src/joint_decoding.py` (no GPU needed). It makes the predictions for (A, B) and (B, A) consistent, using the saved probabilities, and adds "DeBERTa-v3-base (E3) + joint decoding" to the same table.
+5. Run `python src/summarise_results.py` (no GPU needed). It redraws the per-label table, the confusion matrices and the figures in `results/summary/` and `results/figures/`.
 
 The consistency loss (experiment E4) uses the same loop with `lambda_cons > 0`. It is trained with [notebooks/04_train_consistency.ipynb](https://colab.research.google.com/github/PiumiShenali/268495P_ShenaliKMP_CapstonProject/blob/main/notebooks/04_train_consistency.ipynb), which first runs the unit tests in `tests/test_consistency.py`. Steps 2 to 4 above then record E4 as well.
 

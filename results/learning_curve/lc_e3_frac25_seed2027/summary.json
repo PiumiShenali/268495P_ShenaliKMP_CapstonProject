@@ -1,0 +1,46 @@
+{
+  "config": {
+    "run_name": "lc_e3_frac25_seed2027",
+    "lr": 3e-05,
+    "seed": 2027,
+    "lambda_cons": 0.0,
+    "batch_size": 16,
+    "max_epochs": 40,
+    "patience": 8,
+    "warmup": 0.1,
+    "weight_decay": 0.01,
+    "max_length": 64,
+    "out_root": "/content/drive/MyDrive/dico-nli-capstone/results/learning_curve",
+    "model_root": "",
+    "model_name": "microsoft/deberta-v3-base",
+    "model_revision": "8ccc9b6f36199bec6961081d44eb72fb3f7353f3",
+    "train_fraction": 0.25
+  },
+  "train_rows": 650,
+  "train_labels": {
+    "EQUIVALENCE": 172,
+    "FORWARD_ENTAILMENT": 188,
+    "BACKWARD_ENTAILMENT": 188,
+    "NEGATIVE_OTHER": 102
+  },
+  "best_epoch": 7,
+  "epochs_run": 15,
+  "train_minutes": 2.1,
+  "scores": {
+    "weighted_f1": 0.7509472027529833,
+    "soft_cons": 0.9021739130434783,
+    "hard_cons": 0.8152173913043478,
+    "macro_f1": 0.7153863713378851,
+    "accuracy": 0.7637614678899083
+  },
+  "selection": 0.7830822970286655,
+  "device": "Tesla T4",
+  "versions": {
+    "torch": "2.14.1+cu130",
+    "transformers": "5.22.1"
+  },
+  "model": {
+    "name": "microsoft/deberta-v3-base",
+    "revision": "8ccc9b6f36199bec6961081d44eb72fb3f7353f3"
+  }
+}

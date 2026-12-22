@@ -1,0 +1,25 @@
+system,label,runs,f1,f1_std
+Baseline 1: symmetric features,EQUIVALENCE,1,0.5323,
+Baseline 1: symmetric features,FORWARD_ENTAILMENT,1,0.1370,
+Baseline 1: symmetric features,BACKWARD_ENTAILMENT,1,0.5000,
+Baseline 1: symmetric features,NEGATIVE_OTHER,1,0.4835,
+Baseline 1: all features,EQUIVALENCE,1,0.4179,
+Baseline 1: all features,FORWARD_ENTAILMENT,1,0.6885,
+Baseline 1: all features,BACKWARD_ENTAILMENT,1,0.6855,
+Baseline 1: all features,NEGATIVE_OTHER,1,0.4804,
+DeBERTa-v3-base (E3),EQUIVALENCE,3,0.8174,0.0108
+DeBERTa-v3-base (E3),FORWARD_ENTAILMENT,3,0.8609,0.0023
+DeBERTa-v3-base (E3),BACKWARD_ENTAILMENT,3,0.8696,0.0079
+DeBERTa-v3-base (E3),NEGATIVE_OTHER,3,0.6419,0.0594
+DeBERTa-v3-base (E3) + joint decoding,EQUIVALENCE,3,0.8281,0.0178
+DeBERTa-v3-base (E3) + joint decoding,FORWARD_ENTAILMENT,3,0.8666,0.0068
+DeBERTa-v3-base (E3) + joint decoding,BACKWARD_ENTAILMENT,3,0.8666,0.0086
+DeBERTa-v3-base (E3) + joint decoding,NEGATIVE_OTHER,3,0.6397,0.0608
+DeBERTa-v3-base + consistency loss (E4),EQUIVALENCE,3,0.8423,0.0182
+DeBERTa-v3-base + consistency loss (E4),FORWARD_ENTAILMENT,3,0.8718,0.0043
+DeBERTa-v3-base + consistency loss (E4),BACKWARD_ENTAILMENT,3,0.8824,0.0101
+DeBERTa-v3-base + consistency loss (E4),NEGATIVE_OTHER,3,0.6200,0.0543
+DeBERTa-v3-base + consistency loss (E4) + joint decoding,EQUIVALENCE,3,0.8364,0.0213
+DeBERTa-v3-base + consistency loss (E4) + joint decoding,FORWARD_ENTAILMENT,3,0.8690,0.0068
+DeBERTa-v3-base + consistency loss (E4) + joint decoding,BACKWARD_ENTAILMENT,3,0.8805,0.0119
+DeBERTa-v3-base + consistency loss (E4) + joint decoding,NEGATIVE_OTHER,3,0.6171,0.0552

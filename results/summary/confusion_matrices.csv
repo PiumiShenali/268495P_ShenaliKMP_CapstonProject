@@ -1,0 +1,25 @@
+system,runs,gold,EQUIVALENCE,FORWARD_ENTAILMENT,BACKWARD_ENTAILMENT,NEGATIVE_OTHER
+Baseline 1: symmetric features,1,EQUIVALENCE,66,0,14,36
+Baseline 1: symmetric features,1,FORWARD_ENTAILMENT,25,10,74,17
+Baseline 1: symmetric features,1,BACKWARD_ENTAILMENT,25,10,74,17
+Baseline 1: symmetric features,1,NEGATIVE_OTHER,16,0,8,44
+Baseline 1: all features,1,EQUIVALENCE,42,17,21,36
+Baseline 1: all features,1,FORWARD_ENTAILMENT,16,84,10,16
+Baseline 1: all features,1,BACKWARD_ENTAILMENT,16,9,85,16
+Baseline 1: all features,1,NEGATIVE_OTHER,11,8,6,43
+DeBERTa-v3-base (E3),3,EQUIVALENCE,297,22,24,5
+DeBERTa-v3-base (E3),3,FORWARD_ENTAILMENT,27,322,2,27
+DeBERTa-v3-base (E3),3,BACKWARD_ENTAILMENT,23,2,330,23
+DeBERTa-v3-base (E3),3,NEGATIVE_OTHER,32,24,25,123
+DeBERTa-v3-base (E3) + joint decoding,3,EQUIVALENCE,300,22,22,4
+DeBERTa-v3-base (E3) + joint decoding,3,FORWARD_ENTAILMENT,24,328,2,24
+DeBERTa-v3-base (E3) + joint decoding,3,BACKWARD_ENTAILMENT,24,2,328,24
+DeBERTa-v3-base (E3) + joint decoding,3,NEGATIVE_OTHER,29,27,27,121
+DeBERTa-v3-base + consistency loss (E4),3,EQUIVALENCE,294,19,20,15
+DeBERTa-v3-base + consistency loss (E4),3,FORWARD_ENTAILMENT,16,330,3,29
+DeBERTa-v3-base + consistency loss (E4),3,BACKWARD_ENTAILMENT,15,1,338,24
+DeBERTa-v3-base + consistency loss (E4),3,NEGATIVE_OTHER,25,29,27,123
+DeBERTa-v3-base + consistency loss (E4) + joint decoding,3,EQUIVALENCE,292,20,20,16
+DeBERTa-v3-base + consistency loss (E4) + joint decoding,3,FORWARD_ENTAILMENT,16,332,2,28
+DeBERTa-v3-base + consistency loss (E4) + joint decoding,3,BACKWARD_ENTAILMENT,16,2,332,28
+DeBERTa-v3-base + consistency loss (E4) + joint decoding,3,NEGATIVE_OTHER,26,32,22,124
