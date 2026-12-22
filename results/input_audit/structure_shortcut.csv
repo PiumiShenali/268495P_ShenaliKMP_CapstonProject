@@ -1,0 +1,4 @@
+system,weighted_f1,soft_cons,hard_cons,macro_f1,accuracy,selection,f1_EQUIVALENCE,f1_FORWARD_ENTAILMENT,f1_BACKWARD_ENTAILMENT,f1_NEGATIVE_OTHER
+"E3 ensemble, argmax (what the model decides alone)",0.8383,0.9293,0.8641,0.8204,0.8394,0.8512,0.8430,0.8826,0.8740,0.6822
+E3 ensemble + reverse_pair_id cue,0.9109,0.9620,0.8750,0.9201,0.9106,0.8930,0.8571,0.9143,0.9091,1.0000
+E3 ensemble + text-only cue (reversed pair is in the file),0.9109,0.9620,0.8750,0.9201,0.9106,0.8930,0.8571,0.9143,0.9091,1.0000

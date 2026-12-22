@@ -1,0 +1,97 @@
+INPUT AUDIT: what structure can a system see in the data it is given?
+
+################ train (3042 rows) ################
+A. columns of the participant file (what the organisers give to participants):
+   instance_id, pair_id, text1_lang, text2_lang, text1, text2, label
+   columns only in the reference file: reverse_pair_id
+   pair_id is given to participants: True
+   reverse_pair_id is given to participants: False
+   instance_id is given to participants: True
+   (the hidden test file normally has the same columns minus the label: confirm on the task page)
+
+B. cues that separate NEGATIVE_OTHER from the other labels
+  reverse_pair_id is not in the participant file: cue not available
+  pair_id is shared by two rows
+      cue says 'has a partner': 2564 rows, of which gold NEGATIVE_OTHER: 0
+      cue says 'no partner':    478 rows, of which gold not NEGATIVE_OTHER: 0
+      => 'no partner means NEGATIVE_OTHER' is right on 100.0% of rows
+  the reversed phrase pair is in the same file (text only; needs no id column)
+      cue says 'has a partner': 2567 rows, of which gold NEGATIVE_OTHER: 3
+      cue says 'no partner':    475 rows, of which gold not NEGATIVE_OTHER: 0
+      => 'no partner means NEGATIVE_OTHER' is right on 99.9% of rows
+  instance_id patterns (digits replaced by #) against the label:
+      col_0                            BACKWARD_ENTAILMENT  EQUIVALENCE  FORWARD_ENTAILMENT  NEGATIVE_OTHER
+      instance_id                                                                                          
+      dico_phrasis_#__en-en__flipped                   436          401                 445               0
+      dico_phrasis_#__en-en__original                  445          401                 436             478
+
+C. does the id suffix say something about the DIRECTION label?
+      col_0        BACKWARD_ENTAILMENT  EQUIVALENCE  FORWARD_ENTAILMENT  NEGATIVE_OTHER
+      instance_id                                                                      
+      flipped                      436          401                 445               0
+      original                     445          401                 436             478
+
+################ dev (660 rows) ################
+A. columns of the participant file (what the organisers give to participants):
+   instance_id, pair_id, text1_lang, text2_lang, text1, text2, label
+   columns only in the reference file: reverse_pair_id
+   pair_id is given to participants: True
+   reverse_pair_id is given to participants: False
+   instance_id is given to participants: True
+   (the hidden test file normally has the same columns minus the label: confirm on the task page)
+
+B. cues that separate NEGATIVE_OTHER from the other labels
+  reverse_pair_id is not in the participant file: cue not available
+  pair_id is shared by two rows
+      cue says 'has a partner': 554 rows, of which gold NEGATIVE_OTHER: 0
+      cue says 'no partner':    106 rows, of which gold not NEGATIVE_OTHER: 0
+      => 'no partner means NEGATIVE_OTHER' is right on 100.0% of rows
+  the reversed phrase pair is in the same file (text only; needs no id column)
+      cue says 'has a partner': 554 rows, of which gold NEGATIVE_OTHER: 0
+      cue says 'no partner':    106 rows, of which gold not NEGATIVE_OTHER: 0
+      => 'no partner means NEGATIVE_OTHER' is right on 100.0% of rows
+  instance_id patterns (digits replaced by #) against the label:
+      col_0                            BACKWARD_ENTAILMENT  EQUIVALENCE  FORWARD_ENTAILMENT  NEGATIVE_OTHER
+      instance_id                                                                                          
+      dico_phrasis_#__en-en__flipped                    94           87                  96               0
+      dico_phrasis_#__en-en__original                   96           87                  94             106
+
+C. does the id suffix say something about the DIRECTION label?
+      col_0        BACKWARD_ENTAILMENT  EQUIVALENCE  FORWARD_ENTAILMENT  NEGATIVE_OTHER
+      instance_id                                                                      
+      flipped                       94           87                  96               0
+      original                      96           87                  94             106
+
+################ D. where our code reads the pair columns ################
+  bootstrap_ci.py::__init__  uses reverse_pair_id
+  ensemble.py::evaluate  uses reverse_pair_id
+  error_analysis.py::main  uses pair_id
+  fitlib.py::make_folds  uses reverse_pair_id
+  input_audit.py::audit_split  uses pair_id, reverse_pair_id
+  input_audit.py::scan_code  uses pair_id, reverse_pair_id
+  input_audit.py::upper_bound  uses reverse_pair_id
+  joint_decoding.py::evaluate  uses reverse_pair_id
+  summarise_cv.py::summarise_tag  uses reverse_pair_id
+  train.py::make_units  uses reverse_pair_id
+  Read the list: functions that run at PREDICTION time (predict_probs, as_predictions, anything
+  in the demo app) must not appear. Training helpers (make_units) and scoring code are fine.
+
+################ E. what the cue would be worth on validation (NOT a legitimate system) ################
+                                                    system  weighted_f1  soft_cons  hard_cons  f1_NEGATIVE_OTHER
+        E3 ensemble, argmax (what the model decides alone)        0.838      0.929      0.864              0.682
+                         E3 ensemble + reverse_pair_id cue        0.911      0.962      0.875              1.000
+E3 ensemble + text-only cue (reversed pair is in the file)        0.911      0.962      0.875              1.000
+
+################ checklist for the task rules / organisers ################
+  1. Is the structure of the data (pair_id, reverse_pair_id, the order and suffix of instance_id, the
+     fact that both directions of a pair appear in the same file) allowed as model input at test time?
+  2. Does the hidden test file contain the same id columns and the same instance_id pattern as the dev file?
+  3. May systems use the whole test file at once (transductive use: e.g. noticing that (B, A) is also there)?
+  4. May we train on the dev/test labels in the final run? (src/final_run.py trains on all TRAIN rows only.)
+
+What to do with the answers
+  - cue NOT available or NOT allowed: keep the current model; write in the report that it uses only the two
+    texts (true for train.py and joint_decoding.py as long as section D shows nothing at prediction time).
+  - cue available AND allowed: report it as a separate, clearly labelled system next to the text-only model.
+    Never mix it into the headline numbers.
+

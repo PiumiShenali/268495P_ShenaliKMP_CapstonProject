@@ -1,0 +1,7 @@
+instance_id,pair_id,text1_lang,text2_lang,text1,text2,reverse_pair_id,label,split,group
+dico_phrasis_0003283__en-en__original,dico_phrasis_0003283,en,en,A close-up view,Close up,,NEGATIVE_OTHER,dev,a close up view || close up
+dico_phrasis_0000538__en-en__flipped,dico_phrasis_0000538,en,en,A close up view,Close up,dico_phrasis_0000538__en-en__original,FORWARD_ENTAILMENT,train,a close up view || close up
+dico_phrasis_0000538__en-en__original,dico_phrasis_0000538,en,en,Close up,A close up view,dico_phrasis_0000538__en-en__flipped,BACKWARD_ENTAILMENT,train,a close up view || close up
+dico_phrasis_0000065__en-en__flipped,dico_phrasis_0000065,en,en,South Africans,South Africa,dico_phrasis_0000065__en-en__original,FORWARD_ENTAILMENT,train,south africa || south africans
+dico_phrasis_0000065__en-en__original,dico_phrasis_0000065,en,en,South Africa,South Africans,dico_phrasis_0000065__en-en__flipped,BACKWARD_ENTAILMENT,train,south africa || south africans
+dico_phrasis_0002985__en-en__original,dico_phrasis_0002985,en,en,South Africans,South Africa,,NEGATIVE_OTHER,train,south africa || south africans

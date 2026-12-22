@@ -1,0 +1,98 @@
+item,instance_id,group,gold,model_said,kind,p_gold,suggested_type
+1,dico_phrasis_0002427__en-en__original,error,NEGATIVE_OTHER,FORWARD_ENTAILMENT,MISSED_NEG,0.13,number/entity differs
+2,dico_phrasis_0001643__en-en__flipped,control,BACKWARD_ENTAILMENT,BACKWARD_ENTAILMENT,CORRECT,0.998,one phrase contains the other
+3,dico_phrasis_0001602__en-en__flipped,error,BACKWARD_ENTAILMENT,NEGATIVE_OTHER,FALSE_NEG,0.048,no shared words (semantic)
+4,dico_phrasis_0001412__en-en__original,error,FORWARD_ENTAILMENT,EQUIVALENCE,OTHER_CONFUSION,0.052,no shared words (semantic)
+5,dico_phrasis_0001314__en-en__flipped,control,EQUIVALENCE,EQUIVALENCE,CORRECT,0.965,partial overlap
+6,dico_phrasis_0000022__en-en__original,control,BACKWARD_ENTAILMENT,BACKWARD_ENTAILMENT,CORRECT,0.998,one phrase contains the other
+7,dico_phrasis_0001354__en-en__flipped,error,BACKWARD_ENTAILMENT,NEGATIVE_OTHER,FALSE_NEG,0.349,partial overlap
+8,dico_phrasis_0001647__en-en__original,control,FORWARD_ENTAILMENT,FORWARD_ENTAILMENT,CORRECT,0.998,partial overlap
+9,dico_phrasis_0001412__en-en__flipped,error,BACKWARD_ENTAILMENT,EQUIVALENCE,OTHER_CONFUSION,0.02,no shared words (semantic)
+10,dico_phrasis_0001075__en-en__original,error,EQUIVALENCE,FORWARD_ENTAILMENT,OTHER_CONFUSION,0.474,partial overlap
+11,dico_phrasis_0001132__en-en__flipped,error,EQUIVALENCE,FORWARD_ENTAILMENT,OTHER_CONFUSION,0.049,no shared words (semantic)
+12,dico_phrasis_0002538__en-en__original,control,NEGATIVE_OTHER,NEGATIVE_OTHER,CORRECT,0.967,"high overlap, different meaning"
+13,dico_phrasis_0001099__en-en__flipped,control,EQUIVALENCE,EQUIVALENCE,CORRECT,0.991,partial overlap
+14,dico_phrasis_0001838__en-en__original,error,FORWARD_ENTAILMENT,NEGATIVE_OTHER,FALSE_NEG,0.199,partial overlap
+15,dico_phrasis_0000423__en-en__original,error,BACKWARD_ENTAILMENT,NEGATIVE_OTHER,FALSE_NEG,0.109,partial overlap
+16,dico_phrasis_0002941__en-en__original,error,NEGATIVE_OTHER,BACKWARD_ENTAILMENT,MISSED_NEG,0.082,number/entity differs
+17,dico_phrasis_0002899__en-en__original,error,NEGATIVE_OTHER,BACKWARD_ENTAILMENT,MISSED_NEG,0.014,no shared words (semantic)
+18,dico_phrasis_0003073__en-en__original,error,NEGATIVE_OTHER,EQUIVALENCE,MISSED_NEG,0.045,partial overlap
+19,dico_phrasis_0002227__en-en__original,error,NEGATIVE_OTHER,FORWARD_ENTAILMENT,MISSED_NEG,0.246,partial overlap
+20,dico_phrasis_0000772__en-en__flipped,error,EQUIVALENCE,NEGATIVE_OTHER,FALSE_NEG,0.058,no shared words (semantic)
+21,dico_phrasis_0003257__en-en__original,error,NEGATIVE_OTHER,EQUIVALENCE,MISSED_NEG,0.454,"high overlap, different meaning"
+22,dico_phrasis_0000116__en-en__flipped,error,FORWARD_ENTAILMENT,EQUIVALENCE,OTHER_CONFUSION,0.269,partial overlap
+23,dico_phrasis_0001602__en-en__original,error,FORWARD_ENTAILMENT,NEGATIVE_OTHER,FALSE_NEG,0.02,no shared words (semantic)
+24,dico_phrasis_0002037__en-en__original,control,NEGATIVE_OTHER,NEGATIVE_OTHER,CORRECT,0.961,number/entity differs
+25,dico_phrasis_0000097__en-en__flipped,error,FORWARD_ENTAILMENT,EQUIVALENCE,OTHER_CONFUSION,0.006,partial overlap
+26,dico_phrasis_0000677__en-en__original,error,EQUIVALENCE,FORWARD_ENTAILMENT,OTHER_CONFUSION,0.041,partial overlap
+27,dico_phrasis_0000301__en-en__original,error,BACKWARD_ENTAILMENT,NEGATIVE_OTHER,FALSE_NEG,0.19,partial overlap
+28,dico_phrasis_0002917__en-en__original,control,NEGATIVE_OTHER,NEGATIVE_OTHER,CORRECT,0.967,no shared words (semantic)
+29,dico_phrasis_0001674__en-en__flipped,control,BACKWARD_ENTAILMENT,BACKWARD_ENTAILMENT,CORRECT,0.993,one phrase contains the other
+30,dico_phrasis_0000038__en-en__flipped,control,FORWARD_ENTAILMENT,FORWARD_ENTAILMENT,CORRECT,0.998,partial overlap
+31,dico_phrasis_0001716__en-en__flipped,error,BACKWARD_ENTAILMENT,EQUIVALENCE,OTHER_CONFUSION,0.143,partial overlap
+32,dico_phrasis_0000365__en-en__original,control,BACKWARD_ENTAILMENT,BACKWARD_ENTAILMENT,CORRECT,0.998,one phrase contains the other
+33,dico_phrasis_0003113__en-en__original,control,NEGATIVE_OTHER,NEGATIVE_OTHER,CORRECT,0.976,partial overlap
+34,dico_phrasis_0002592__en-en__original,control,NEGATIVE_OTHER,NEGATIVE_OTHER,CORRECT,0.957,"high overlap, different meaning"
+35,dico_phrasis_0001020__en-en__flipped,error,EQUIVALENCE,BACKWARD_ENTAILMENT,OTHER_CONFUSION,0.002,no shared words (semantic)
+36,dico_phrasis_0002604__en-en__original,error,NEGATIVE_OTHER,EQUIVALENCE,MISSED_NEG,0.141,partial overlap
+37,dico_phrasis_0002456__en-en__original,error,NEGATIVE_OTHER,EQUIVALENCE,MISSED_NEG,0.007,"high overlap, different meaning"
+38,dico_phrasis_0000920__en-en__flipped,error,EQUIVALENCE,FORWARD_ENTAILMENT,OTHER_CONFUSION,0.131,number/entity differs
+39,dico_phrasis_0001578__en-en__original,error,FORWARD_ENTAILMENT,EQUIVALENCE,OTHER_CONFUSION,0.225,"high overlap, different meaning"
+40,dico_phrasis_0000373__en-en__flipped,control,FORWARD_ENTAILMENT,FORWARD_ENTAILMENT,CORRECT,0.998,partial overlap
+41,dico_phrasis_0000772__en-en__original,error,EQUIVALENCE,NEGATIVE_OTHER,FALSE_NEG,0.033,no shared words (semantic)
+42,dico_phrasis_0001716__en-en__original,error,FORWARD_ENTAILMENT,EQUIVALENCE,OTHER_CONFUSION,0.053,partial overlap
+43,dico_phrasis_0003111__en-en__original,error,NEGATIVE_OTHER,BACKWARD_ENTAILMENT,MISSED_NEG,0.439,"high overlap, different meaning"
+44,dico_phrasis_0002728__en-en__original,error,NEGATIVE_OTHER,EQUIVALENCE,MISSED_NEG,0.374,no shared words (semantic)
+45,dico_phrasis_0001711__en-en__flipped,error,BACKWARD_ENTAILMENT,NEGATIVE_OTHER,FALSE_NEG,0.011,partial overlap
+46,dico_phrasis_0001838__en-en__flipped,error,BACKWARD_ENTAILMENT,NEGATIVE_OTHER,FALSE_NEG,0.299,partial overlap
+47,dico_phrasis_0001970__en-en__original,error,NEGATIVE_OTHER,FORWARD_ENTAILMENT,MISSED_NEG,0.019,no shared words (semantic)
+48,dico_phrasis_0002419__en-en__original,error,NEGATIVE_OTHER,FORWARD_ENTAILMENT,MISSED_NEG,0.439,number/entity differs
+49,dico_phrasis_0002953__en-en__original,error,NEGATIVE_OTHER,BACKWARD_ENTAILMENT,MISSED_NEG,0.33,partial overlap
+50,dico_phrasis_0001711__en-en__original,error,FORWARD_ENTAILMENT,NEGATIVE_OTHER,FALSE_NEG,0.02,partial overlap
+51,dico_phrasis_0002454__en-en__original,control,NEGATIVE_OTHER,NEGATIVE_OTHER,CORRECT,0.955,partial overlap
+52,dico_phrasis_0001578__en-en__flipped,error,BACKWARD_ENTAILMENT,EQUIVALENCE,OTHER_CONFUSION,0.15,"high overlap, different meaning"
+53,dico_phrasis_0000423__en-en__flipped,error,FORWARD_ENTAILMENT,NEGATIVE_OTHER,FALSE_NEG,0.039,partial overlap
+54,dico_phrasis_0002791__en-en__original,error,NEGATIVE_OTHER,BACKWARD_ENTAILMENT,MISSED_NEG,0.222,no shared words (semantic)
+55,dico_phrasis_0002797__en-en__original,error,NEGATIVE_OTHER,FORWARD_ENTAILMENT,MISSED_NEG,0.11,no shared words (semantic)
+56,dico_phrasis_0000978__en-en__original,error,EQUIVALENCE,FORWARD_ENTAILMENT,OTHER_CONFUSION,0.007,partial overlap
+57,dico_phrasis_0001760__en-en__flipped,error,BACKWARD_ENTAILMENT,NEGATIVE_OTHER,FALSE_NEG,0.145,no shared words (semantic)
+58,dico_phrasis_0002805__en-en__original,error,NEGATIVE_OTHER,BACKWARD_ENTAILMENT,MISSED_NEG,0.261,number/entity differs
+59,dico_phrasis_0002935__en-en__original,error,NEGATIVE_OTHER,FORWARD_ENTAILMENT,MISSED_NEG,0.005,partial overlap
+60,dico_phrasis_0001020__en-en__original,error,EQUIVALENCE,FORWARD_ENTAILMENT,OTHER_CONFUSION,0.002,no shared words (semantic)
+61,dico_phrasis_0001664__en-en__original,error,FORWARD_ENTAILMENT,NEGATIVE_OTHER,FALSE_NEG,0.064,partial overlap
+62,dico_phrasis_0003069__en-en__original,error,NEGATIVE_OTHER,EQUIVALENCE,MISSED_NEG,0.184,"high overlap, different meaning"
+63,dico_phrasis_0003058__en-en__original,control,NEGATIVE_OTHER,NEGATIVE_OTHER,CORRECT,0.974,"high overlap, different meaning"
+64,dico_phrasis_0000920__en-en__original,error,EQUIVALENCE,BACKWARD_ENTAILMENT,OTHER_CONFUSION,0.174,number/entity differs
+65,dico_phrasis_0001394__en-en__original,control,FORWARD_ENTAILMENT,FORWARD_ENTAILMENT,CORRECT,0.997,one phrase contains the other
+66,dico_phrasis_0003103__en-en__original,error,NEGATIVE_OTHER,EQUIVALENCE,MISSED_NEG,0.15,"high overlap, different meaning"
+67,dico_phrasis_0001349__en-en__flipped,control,BACKWARD_ENTAILMENT,BACKWARD_ENTAILMENT,CORRECT,0.998,"high overlap, different meaning"
+68,dico_phrasis_0001354__en-en__original,error,FORWARD_ENTAILMENT,NEGATIVE_OTHER,FALSE_NEG,0.4,partial overlap
+69,dico_phrasis_0001697__en-en__original,control,FORWARD_ENTAILMENT,FORWARD_ENTAILMENT,CORRECT,0.985,one phrase contains the other
+70,dico_phrasis_0002633__en-en__original,error,NEGATIVE_OTHER,EQUIVALENCE,MISSED_NEG,0.034,partial overlap
+71,dico_phrasis_0002904__en-en__original,error,NEGATIVE_OTHER,FORWARD_ENTAILMENT,MISSED_NEG,0.124,partial overlap
+72,dico_phrasis_0000978__en-en__flipped,error,EQUIVALENCE,BACKWARD_ENTAILMENT,OTHER_CONFUSION,0.009,partial overlap
+73,dico_phrasis_0002153__en-en__original,control,NEGATIVE_OTHER,NEGATIVE_OTHER,CORRECT,0.946,number/entity differs
+74,dico_phrasis_0002262__en-en__original,control,NEGATIVE_OTHER,NEGATIVE_OTHER,CORRECT,0.902,partial overlap
+75,dico_phrasis_0001247__en-en__original,control,EQUIVALENCE,EQUIVALENCE,CORRECT,0.993,partial overlap
+76,dico_phrasis_0002678__en-en__original,error,NEGATIVE_OTHER,BACKWARD_ENTAILMENT,MISSED_NEG,0.009,partial overlap
+77,dico_phrasis_0002378__en-en__original,control,NEGATIVE_OTHER,NEGATIVE_OTHER,CORRECT,0.946,number/entity differs
+78,dico_phrasis_0000959__en-en__original,control,EQUIVALENCE,EQUIVALENCE,CORRECT,0.987,partial overlap
+79,dico_phrasis_0001513__en-en__original,control,FORWARD_ENTAILMENT,FORWARD_ENTAILMENT,CORRECT,0.998,"high overlap, different meaning"
+80,dico_phrasis_0003270__en-en__original,error,NEGATIVE_OTHER,BACKWARD_ENTAILMENT,MISSED_NEG,0.007,partial overlap
+81,dico_phrasis_0002598__en-en__original,error,NEGATIVE_OTHER,BACKWARD_ENTAILMENT,MISSED_NEG,0.337,partial overlap
+82,dico_phrasis_0000097__en-en__original,error,BACKWARD_ENTAILMENT,EQUIVALENCE,OTHER_CONFUSION,0.004,partial overlap
+83,dico_phrasis_0003308__en-en__original,error,NEGATIVE_OTHER,FORWARD_ENTAILMENT,MISSED_NEG,0.245,no shared words (semantic)
+84,dico_phrasis_0001073__en-en__flipped,error,EQUIVALENCE,FORWARD_ENTAILMENT,OTHER_CONFUSION,0.452,no shared words (semantic)
+85,dico_phrasis_0001132__en-en__original,error,EQUIVALENCE,BACKWARD_ENTAILMENT,OTHER_CONFUSION,0.147,no shared words (semantic)
+86,dico_phrasis_0001760__en-en__original,error,FORWARD_ENTAILMENT,NEGATIVE_OTHER,FALSE_NEG,0.085,no shared words (semantic)
+87,dico_phrasis_0001235__en-en__flipped,control,EQUIVALENCE,EQUIVALENCE,CORRECT,0.993,partial overlap
+88,dico_phrasis_0003228__en-en__original,control,NEGATIVE_OTHER,NEGATIVE_OTHER,CORRECT,0.91,partial overlap
+89,dico_phrasis_0003004__en-en__original,error,NEGATIVE_OTHER,EQUIVALENCE,MISSED_NEG,0.17,partial overlap
+90,dico_phrasis_0002877__en-en__original,error,NEGATIVE_OTHER,BACKWARD_ENTAILMENT,MISSED_NEG,0.017,partial overlap
+91,dico_phrasis_0001500__en-en__flipped,control,BACKWARD_ENTAILMENT,BACKWARD_ENTAILMENT,CORRECT,0.988,one phrase contains the other
+92,dico_phrasis_0001664__en-en__flipped,error,BACKWARD_ENTAILMENT,NEGATIVE_OTHER,FALSE_NEG,0.107,partial overlap
+93,dico_phrasis_0002235__en-en__original,control,NEGATIVE_OTHER,NEGATIVE_OTHER,CORRECT,0.962,no shared words (semantic)
+94,dico_phrasis_0001183__en-en__original,control,EQUIVALENCE,EQUIVALENCE,CORRECT,0.99,partial overlap
+95,dico_phrasis_0000116__en-en__original,error,BACKWARD_ENTAILMENT,EQUIVALENCE,OTHER_CONFUSION,0.351,partial overlap
+96,dico_phrasis_0000677__en-en__flipped,error,EQUIVALENCE,BACKWARD_ENTAILMENT,OTHER_CONFUSION,0.025,partial overlap
+97,dico_phrasis_0000033__en-en__flipped,error,FORWARD_ENTAILMENT,BACKWARD_ENTAILMENT,OTHER_CONFUSION,0.007,number/entity differs
