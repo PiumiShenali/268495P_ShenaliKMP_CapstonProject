@@ -1,0 +1,11 @@
+{
+  "history": [
+    {
+      "time": "2026-12-22 18:04",
+      "code_commit": "b92546c93f748d8a04f0858d7cd0538a0ca1545e",
+      "n_boot": 5000,
+      "seed": 0,
+      "reason": "first scoring"
+    }
+  ]
+}

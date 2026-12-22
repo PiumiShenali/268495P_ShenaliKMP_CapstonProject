@@ -223,4 +223,4 @@ The test scores are expected to fall in roughly this range. A large gap would be
 | | Organisers asked about the id structure (status: ____). |
 | 2026-12-22 | Step 2 on Colab (Tesla T4, code commit `544ae8f`): validation checks passed for 9 of 9 models (largest difference 5.0e-07, the rounding of the saved files); 660 test rows predicted in both orders. |
 | 2026-12-22 | `src/score_test.py` written and tested on validation posing as the test set (it reproduced every validation score and interval); committed before it is run. |
-| | Step 3: test scored once (`results/test/SCORED`). |
+| 2026-12-22 | Step 3: test scored once (code commit `b92546c`; `results/test/SCORED.json`, `results/test/report.txt`). The full and clean views agree on all 26 verdicts. |
