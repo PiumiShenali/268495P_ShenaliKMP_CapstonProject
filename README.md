@@ -15,7 +15,12 @@ Both paths read the same split files and end at the same official scorer, so eve
 
 ## Results
 
-The validation results so far, with tables, figures and preliminary answers to the three research questions, are in [results/README.md](results/README.md). The test set is used once, in week 10.
+All results are in [results/README.md](results/README.md): the final test results (scored once, under the rules fixed beforehand in [docs/test_protocol.md](docs/test_protocol.md)) and the validation results that chose the systems.
+
+On the test set (660 rows), the main system (DeBERTa-v3-base, 3-seed ensemble + joint decoding) reaches weighted F1 0.821, SoftCons 0.928 and HardCons 0.856:
+- **RQ1:** the fine-tuned model beats the feature baseline by +0.29 weighted F1 and +0.33 HardCons.
+- **RQ2:** the consistency loss shows no measurable effect.
+- **RQ3:** joint decoding raises HardCons on every seed (+0.013 for E3, +0.017 for E4), removes every contradiction, and leaves accuracy unchanged.
 
 ## Setup
 

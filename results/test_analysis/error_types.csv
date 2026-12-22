@@ -1,0 +1,21 @@
+split,group,value,rows,errors,share_of_errors,error_rate
+validation,kind,MISSED_NEG,,24,0.353,
+validation,kind,FALSE_NEG,,18,0.265,
+validation,kind,EQUIV_VS_ENTAIL,,24,0.353,
+validation,kind,DIRECTION,,2,0.029,
+validation,suggested_type,"high overlap, different meaning",88,6,0.088,0.068
+validation,suggested_type,no shared words (semantic),70,20,0.294,0.286
+validation,suggested_type,number/entity differs,22,6,0.088,0.273
+validation,suggested_type,one phrase contains the other,68,0,0.000,0.000
+validation,suggested_type,partial overlap,186,36,0.529,0.194
+validation,suggested_type,singular/plural only,2,0,0.000,0.000
+test,kind,MISSED_NEG,,39,0.328,
+test,kind,FALSE_NEG,,40,0.336,
+test,kind,EQUIV_VS_ENTAIL,,36,0.303,
+test,kind,DIRECTION,,4,0.034,
+test,suggested_type,"high overlap, different meaning",159,28,0.235,0.176
+test,suggested_type,no shared words (semantic),109,29,0.244,0.266
+test,suggested_type,number/entity differs,24,2,0.017,0.083
+test,suggested_type,one phrase contains the other,103,5,0.042,0.049
+test,suggested_type,partial overlap,253,55,0.462,0.217
+test,suggested_type,singular/plural only,12,0,0.000,0.000

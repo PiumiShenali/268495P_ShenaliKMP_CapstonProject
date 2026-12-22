@@ -1,0 +1,64 @@
+=== 1. The main system's test errors (E3 3-seed ensemble + joint decoding) ===
+119 of 660 rows wrong (accuracy 0.820)
+   MISSED_NEG        39   gold NEGATIVE_OTHER, predicted E/F/B
+   FALSE_NEG         40   predicted NEGATIVE_OTHER, gold E/F/B
+   EQUIV_VS_ENTAIL   36   EQUIVALENCE confused with an entailment
+   DIRECTION          4   FORWARD and BACKWARD swapped
+
+gold (rows) x predicted (columns):
+pred         Equivalence  Forward  Backward  Neg./other
+label                                                  
+Equivalence          144        6         6          18
+Forward               12      165         2          11
+Backward              12        2       165          11
+Neg./other            18        8        13          67
+
+confident errors (the model gave the gold label under 10%): 57 of 119
+wrong in all 9 single models as well: 40; wrong in at most 3 of them: 10
+right in the O3 ensemble + joint decoding: 33 of 119
+rows whose phrase pair is also in train: 1 errors of 16 rows
+
+by automatic type (suggested_type: a rule on word overlap, not a judgement), validation -> test:
+   type                                      rows      errors      error rate
+   high overlap, different meaning      88 -> 159     6 -> 28       7% -> 18%
+   no shared words (semantic)           70 -> 109    20 -> 29      29% -> 27%
+   number/entity differs                 22 -> 24      6 -> 2       27% -> 8%
+   one phrase contains the other        68 -> 103      0 -> 5        0% -> 5%
+   partial overlap                     186 -> 253    36 -> 55      19% -> 22%
+   singular/plural only                   2 -> 12      0 -> 0        0% -> 0%
+   all rows                            436 -> 660   68 -> 119      16% -> 18%
+
+=== 2. Contradictions: reversible pairs (277) whose two argmax labels contradict ===
+joint decoding leaves 0 contradictions in every system; what it made of each contradicting pair:
+     system  contradicting  both right after joint decoding  consistent but wrong  NEGATIVE_OTHER both ways
+  e3_seed13              5                                2                     2                         1
+  e3_seed42             16                                7                     4                         5
+e3_seed2027             10                                2                     6                         2
+e3_ensemble              6                                3                     2                         1
+  e4_seed13              5                                2                     0                         3
+  e4_seed42             11                                5                     3                         3
+e4_seed2027             14                                7                     4                         3
+e4_ensemble             12                                4                     5                         3
+  o3_seed13             18                                8                     8                         2
+  o3_seed42             15                                7                     5                         3
+o3_seed2027             15                                5                     5                         5
+o3_ensemble             13                                9                     2                         2
+
+examples (E3 seeds and the E3 ensemble; gold, argmax and joint decoding for (A, B) / (B, A)):
+   'after Zimmerman' / 'George Zimmerman': gold F/B, argmax N/B, joint F/B (both right after joint decoding; e3_seed13)
+   'to deliver statement' / 'to speak': gold F/B, argmax F/E, joint E/E (consistent but wrong; e3_seed13)
+   'Bangladesh building collapse' / 'Bangladesh building disaster': gold E/E, argmax E/B, joint F/B (consistent but wrong; e3_seed13)
+   'a man from California' / 'Calif man': gold E/E, argmax F/E, joint E/E (both right after joint decoding; e3_seed13)
+   'of wooden debris' / 'of used wooden building materials': gold E/E, argmax N/F, joint N/N (NEGATIVE_OTHER both ways; e3_seed13)
+   'in destroying' / 'destroy': gold F/B, argmax E/B, joint E/E (consistent but wrong; e3_seed42)
+   "Mubarak 's release request" / 'Mubarak release': gold F/B, argmax E/B, joint F/B (both right after joint decoding; e3_seed42)
+   'A small orange and white dog' / 'A brownish and white dog': gold F/B, argmax N/B, joint N/N (NEGATIVE_OTHER both ways; e3_seed42)
+   'on rocks next to water' / 'on a rocky seashore': gold E/E, argmax E/F, joint E/E (both right after joint decoding; e3_seed42)
+   'fall sick' / 'ill': gold E/E, argmax E/B, joint E/E (both right after joint decoding; e3_seed42)
+   'after pro-Morsi protest' / 'to pro-Morsi protests': gold E/E, argmax B/E, joint B/F (consistent but wrong; e3_seed42)
+   "'s chemical weapons" / 'weapons that use toxic chemicals': gold E/E, argmax E/F, joint E/E (both right after joint decoding; e3_seed42)
+
+=== 3. Figures ===
+saved D:\UOM\Capston Project\SemEval-2027-Task-2-DiCo-NLI-main\SemEval-2027-Task-2-DiCo-NLI-main\dico-nli-capstone\results\figures\test_accuracy_vs_consistency.png
+saved D:\UOM\Capston Project\SemEval-2027-Task-2-DiCo-NLI-main\SemEval-2027-Task-2-DiCo-NLI-main\dico-nli-capstone\results\figures\test_confusion.png
+saved D:\UOM\Capston Project\SemEval-2027-Task-2-DiCo-NLI-main\SemEval-2027-Task-2-DiCo-NLI-main\dico-nli-capstone\results\figures\val_vs_test.png
