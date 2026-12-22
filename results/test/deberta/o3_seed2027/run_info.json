@@ -1,0 +1,27 @@
+{
+  "run": "o3_seed2027",
+  "model_dir": "/content/drive/MyDrive/dico-nli-capstone/models/o3_seed2027",
+  "best_epoch": 5,
+  "trained_from": {
+    "name": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+    "revision": "6f5cf0a2b59cabb106aca4c287eed12e357e90eb"
+  },
+  "max_length": 64,
+  "longest_test_pair_tokens": 21,
+  "validation_check": {
+    "rows": 436,
+    "max_abs_diff": 4.999471716582676e-07,
+    "same_argmax": 436,
+    "passed": true
+  },
+  "test_file": "data/processed/test.csv",
+  "test_file_sha256": "0b440bfa85a56077a9fb3b564feb8a10a041cb574fc3278680d414bd245ae2d3",
+  "test_rows": 660,
+  "code_commit": "544ae8f10fecc6f434f3f8b40c93ddfaf430f002",
+  "device": "Tesla T4",
+  "versions": {
+    "torch": "2.14.1+cu130",
+    "transformers": "5.22.1"
+  },
+  "seconds": 26
+}

@@ -1,0 +1,27 @@
+{
+  "run": "e4_seed42",
+  "model_dir": "/content/drive/MyDrive/dico-nli-capstone/models/e4_seed42",
+  "best_epoch": 3,
+  "trained_from": {
+    "name": "microsoft/deberta-v3-base",
+    "revision": "8ccc9b6f36199bec6961081d44eb72fb3f7353f3"
+  },
+  "max_length": 64,
+  "longest_test_pair_tokens": 21,
+  "validation_check": {
+    "rows": 436,
+    "max_abs_diff": 4.995040893129854e-07,
+    "same_argmax": 436,
+    "passed": true
+  },
+  "test_file": "data/processed/test.csv",
+  "test_file_sha256": "0b440bfa85a56077a9fb3b564feb8a10a041cb574fc3278680d414bd245ae2d3",
+  "test_rows": 660,
+  "code_commit": "544ae8f10fecc6f434f3f8b40c93ddfaf430f002",
+  "device": "Tesla T4",
+  "versions": {
+    "torch": "2.14.1+cu130",
+    "transformers": "5.22.1"
+  },
+  "seconds": 18
+}
